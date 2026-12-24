@@ -533,6 +533,10 @@ lemma mul_add_one_le_add_one_pow {a : ℝ} (ha : 0 ≤ a) (b : ℕ) : a * b + 1 
         · exact hb ha'
       _ = (a + 1) ^ (b + 1) := by simp [pow_succ, mul_add]
 
+/- `no_expose` does not hide these definitions from files that do not use the module system, where
+unfolding them makes failing unification problems about `ℝ` and `ℂ` extremely slow. -/
+attribute [irreducible] Real.add Real.neg Real.mul Real.inv'
+
 end Real
 
 /-- A function `f : R → ℝ` is power-multiplicative if for all `r ∈ R` and all positive `n ∈ ℕ`,
